@@ -6,6 +6,9 @@ CLI for interacting with and preparing data for the [Mapbox Tiling Service](http
 
 📚 If you have a question that isn't answered here, please refer to the complete [Mapbox Tiling Service documentation](https://docs.mapbox.com/mapbox-tiling-service/overview/).
 
+> [!IMPORTANT]
+> 🚀 **The [Mapbox CLI](https://github.com/mapbox/mapbox-cli) is the future of tilesets on the command line.** We're moving tileset workflows to the Mapbox CLI and will gradually phase out tilesets-cli. Use the Mapbox CLI for new tileset workflows and start planning your migration for existing ones. [See how your commands map →](#moving-to-the-mapbox-cli)
+
 # Contributing
 
 [CONTRIBUTING.md](/CONTRIBUTING.md) includes information about release processes & running tests. :raised_hands:
@@ -503,3 +506,63 @@ Publishes changesets for a tileset that supports incremental updates. This comma
 ```shell
 tilesets publish-changesets <tileset_id> --changeset /path/to/changeset.json
 ```
+
+# Moving to the Mapbox CLI
+
+**The next generation of Mapbox command-line tooling is here.** The [Mapbox CLI](https://github.com/mapbox/mapbox-cli) (`mapbox`) is where we're building the future of tilesets, alongside styles, fonts, geocoding, directions and more, all in one fast, native command. tilesets-cli will be gradually phased out, so now is a great time to switch.
+
+- ⚡ **Install in seconds.** One binary on macOS, Linux and Windows.
+- 🔐 **Sign in from your browser.** `mapbox auth login` handles credentials, so there's no token to copy and paste.
+- 📦 **Upload big data with confidence.** Large files go up in parallel parts, with automatic retries.
+- 🧩 **From file to layer in one step.** `mapbox tilesets add-layer --file` uploads your data and adds it to a tileset.
+- 💰 **Know the cost before you publish.** `mapbox tilesets quote-publish` shows the processing cost up front.
+- ⏱️ **Watch jobs finish live.** `--wait` follows a publish or upload until it's done.
+- 🤖 **Built for scripts and AI agents.** JSON output when piped, `--dry-run` on every change, and one-command setup for coding agents.
+
+## Get started
+
+```sh
+# macOS or Linux
+brew install mapbox/tap/mapbox
+# or
+curl -fsSL https://cli.mapbox.com/install.sh | sh
+
+# Windows (PowerShell)
+irm https://cli.mapbox.com/install.ps1 | iex
+```
+
+Then add a GeoJSON file to your tileset and publish it:
+
+```sh
+mapbox auth login
+mapbox tilesets add-layer my-tileset --file parks.geojson
+mapbox tilesets quote-publish my-tileset
+mapbox tilesets publish my-tileset --wait
+```
+
+## Your tilesets-cli commands in the Mapbox CLI
+
+The Mapbox CLI works with [Tilesets API v2](https://docs.mapbox.com/api/maps/mapbox-tiling-service-v2/) and [Datasources](https://docs.mapbox.com/api/maps/interlaken/) rather than Tilesets API v1 and Tileset Sources, so arguments and steps differ. Here is where each part of the workflow lives:
+
+| tilesets-cli | Mapbox CLI |
+| --- | --- |
+| `upload-source` | `mapbox db datasources upload` |
+| `validate-source` | `mapbox db datasources validate-geojson` |
+| `list-sources`, `view-source` | `mapbox db datasources list`, `get` |
+| `create`, `update`, `delete` | `mapbox tilesets create`, `update`, `delete` |
+| `list` | `mapbox tilesets list` |
+| `view-recipe`, `update-recipe`, `validate-recipe` | `mapbox tilesets get-recipe`, `update-recipe`, `validate-recipe` |
+| `publish` | `mapbox tilesets quote-publish`, then `publish` |
+| `job`, `jobs` | `mapbox tilesets get-job`, `list-jobs` |
+| `tilejson` | `mapbox tilesets get-tilejson` |
+
+## Not supported yet
+
+Tilesets API v2 is in public beta and doesn't yet cover everything Mapbox Tiling Service v1 does. Keep using tilesets-cli for:
+
+- **Raster tilesets.** Tilesets API v2 builds vector tilesets only.
+- **Tileset sources and changesets**, including incremental updates with `upload-changeset` and `publish-changesets`.
+- **Source files over 1 GB.** Mapbox CLI uploads are limited to 1 GB per file for now.
+- **`estimate-area`.**
+
+See [Tilesets API v2 restrictions and limits](https://docs.mapbox.com/api/maps/mapbox-tiling-service-v2/#tilesets-api-v2-restrictions-and-limits) for rate limits, zoom levels and other limits.
