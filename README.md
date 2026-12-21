@@ -556,4 +556,13 @@ The Mapbox CLI works with [Tilesets API v2](https://docs.mapbox.com/api/maps/map
 | `job`, `jobs` | `mapbox tilesets get-job`, `list-jobs` |
 | `tilejson` | `mapbox tilesets get-tilejson` |
 
-Changesets, raster sources and `estimate-area` aren't in the Mapbox CLI yet. Keep using tilesets-cli for those for now.
+## Not supported yet
+
+Tilesets API v2 is in public beta and doesn't yet cover everything Mapbox Tiling Service v1 does. Keep using tilesets-cli for:
+
+- **Raster tilesets.** Tilesets API v2 builds vector tilesets only.
+- **Tileset sources and changesets**, including incremental updates with `upload-changeset` and `publish-changesets`.
+- **Source files over 1 GB.** Mapbox CLI uploads are limited to 1 GB per file for now.
+- **`estimate-area`.**
+
+See [Tilesets API v2 restrictions and limits](https://docs.mapbox.com/api/maps/mapbox-tiling-service-v2/#tilesets-api-v2-restrictions-and-limits) for rate limits, zoom levels and other limits.
