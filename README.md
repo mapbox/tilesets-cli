@@ -542,7 +542,7 @@ mapbox tilesets publish my-tileset --wait
 
 ## Your tilesets-cli commands in the Mapbox CLI
 
-The Mapbox CLI works with Tilesets API v2 and datasources rather than Mapbox Tiling Service sources, so arguments and steps differ. Here is where each part of the workflow lives:
+The Mapbox CLI works with [Tilesets API v2](https://docs.mapbox.com/api/maps/mapbox-tiling-service-v2/) and datasources rather than Mapbox Tiling Service sources, so arguments and steps differ. Here is where each part of the workflow lives:
 
 | tilesets-cli | Mapbox CLI |
 | --- | --- |
